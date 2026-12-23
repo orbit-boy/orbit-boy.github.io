@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0d0b2b" />
+    <title>Astro Jump</title>
+    <meta name="claude:search" content="Astro Jump is a 3D browser game in which a little astronaut boy runs and jumps on a small round meadow world floating in space. Run to build speed and jump when his boots glow to break out of the world's gravity bubble. It has a bright cartoon look, keyboard, mouse and touch controls, and a panel of sliders for tuning the physics. A small-planet platformer prototype in the style of Super Mario Galaxy." />
+    <script type="module" crossorigin src="./assets/index-rfwBNZdE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DzO4DAyZ.css">
+  </head>
+  <body>
+    <canvas id="view" aria-label="Astro Jump game view"></canvas>
+
+    <div id="hud" hidden>
+      <div id="top">
+        <button id="sound" type="button" aria-pressed="true">Sound on</button>
+        <button id="tune" type="button">Tune</button>
+        <button id="restart" type="button">Restart</button>
+      </div>
+      <div id="speed" role="meter" aria-label="Running speed" aria-valuemin="0" aria-valuemax="100">
+        <div id="speed-fill"></div>
+        <div id="speed-mark" title="Speed needed to break free"></div>
+      </div>
+      <div id="orbs" role="status" hidden>
+        <svg id="orbs-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1 4 13.5h6L8.5 23 20 9.5h-6.5z"/></svg>
+        <div id="orbs-cells"></div>
+        <span id="orbs-count"></span>
+      </div>
+      <div id="markers"></div>
+      <div id="danger"></div>
+      <div id="stats"></div>
+      <div id="toast" role="status"></div>
+      <div id="stick"><div id="stick-knob"></div></div>
+      <button id="jump" type="button">Jump</button>
+    </div>
+
+    <aside id="tuning" hidden aria-label="Tuning">
+      <header>
+        <h2>Tuning</h2>
+        <button id="tuning-close" type="button" aria-label="Close tuning">Close</button>
+      </header>
+      <p>Changes apply as you play and are remembered on this device.</p>
+      <div id="tuning-list"></div>
+      <section>
+        <h3>Graphics</h3>
+        <label class="pick"><span class="name">Detail level</span>
+          <select id="quality">
+            <option value="auto">Automatic</option>
+            <option value="phone">Phone</option>
+            <option value="pc">PC</option>
+          </select>
+        </label>
+        <p id="quality-note" hidden>Restart the game page to apply the new detail level.</p>
+        <label class="pick"><span class="name">Show speed bar and frame rate</span><input id="show-stats" type="checkbox" checked /></label>
+      </section>
+      <footer>
+        <button id="tuning-defaults" type="button">Reset to defaults</button>
+        <button id="tuning-copy" type="button">Copy values</button>
+      </footer>
+    </aside>
+
+    <div id="fade"></div>
+
+    <div id="overlay">
+      <div id="panel">
+        <h1>Astro Jump</h1>
+        <p id="message">Collect the energy orbs to power your boots. Then run until they glow, and jump to break free.</p>
+        <p class="keys only-mouse"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> run &nbsp; <kbd>Mouse</kbd> look &nbsp; <kbd>Space</kbd> jump &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>T</kbd> tuning &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>Esc</kbd> free the mouse</p>
+        <p class="keys only-touch">Left thumb runs. Drag on the right to look around. Tap Jump for a hop, hold it for a full jump.</p>
+        <button id="play" type="button">Play</button>
+        <p class="small">Step 2 of the build: three worlds and a black hole.</p>
+      </div>
+    </div>
+
+    <div id="rotate" hidden>
+      <div>
+        <div id="rotate-icon" aria-hidden="true"></div>
+        <p>Turn your phone sideways to play.</p>
+        <button id="rotate-skip" type="button">Play upright anyway</button>
+      </div>
+    </div>
+  </body>
+</html>
