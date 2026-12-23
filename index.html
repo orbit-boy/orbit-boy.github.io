@@ -5,18 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#0d0b2b" />
     <title>Orbit Boy</title>
-    <meta name="claude:search" content="Orbit Boy is a 3D browser game in which a little astronaut boy runs and jumps on a small round meadow world floating in space. Run to build speed and jump when his boots glow to break out of the world's gravity bubble. It has a bright cartoon look, keyboard, mouse and touch controls, and a panel of sliders for tuning the physics. A small-planet platformer prototype in the style of Super Mario Galaxy." />
-    <script type="module" crossorigin src="./assets/index-XQmaz3Oh.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DzO4DAyZ.css">
+    <meta name="claude:search" content="Orbit Boy is a 3D browser game in which a little astronaut boy runs and jumps between eight small round worlds in space: meadow, blossom, desert, forest, autumn, sea, volcano and a city with flying cars. Run to build speed and jump when his boots glow to break out of a world's gravity. Each world has its own foes and hazards. Bright cartoon look, keyboard, mouse and touch controls, and sliders for tuning the physics. A small-planet platformer in the style of Super Mario Galaxy." />
+    <script type="module" crossorigin src="./assets/index-DVgDs-nc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-enkfALE1.css">
   </head>
   <body>
     <canvas id="view" aria-label="Orbit Boy game view"></canvas>
 
     <div id="hud" hidden>
       <div id="top">
-        <button id="sound" type="button" aria-pressed="true">Sound on</button>
-        <button id="tune" type="button">Tune</button>
-        <button id="restart" type="button">Restart</button>
+        <button id="sound" type="button" aria-pressed="true" aria-label="Sound on" title="Sound (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/><path class="mute" d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
+        <button id="tune" type="button" aria-label="Tune" title="Tune (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg></button>
+        <button id="restart" type="button" aria-label="Restart" title="Restart (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 2.5v4.5h-4.5"/></svg></button>
+        <button id="pause" type="button" aria-label="Pause" title="Pause (Esc or P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3.6"/></svg></button>
       </div>
       <div id="speed" role="meter" aria-label="Running speed" aria-valuemin="0" aria-valuemax="100">
         <div id="speed-fill"></div>
@@ -24,14 +25,17 @@
       </div>
       <div id="orbs" role="status" hidden>
         <svg id="orbs-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1 4 13.5h6L8.5 23 20 9.5h-6.5z"/></svg>
-        <div id="orbs-cells"></div>
-        <span id="orbs-count"></span>
+        <div id="tank-wrap">
+          <div id="tank" role="meter" aria-label="Energy" aria-valuemin="0" aria-valuemax="100"><div id="tank-fill"></div></div>
+          <div id="orbs-row"><div id="orbs-cells"></div><span id="orbs-count"></span></div>
+        </div>
       </div>
       <div id="markers"></div>
       <div id="danger"></div>
       <div id="stats"></div>
       <div id="toast" role="status"></div>
       <div id="stick"><div id="stick-knob"></div></div>
+      <button id="boost" type="button">Boost</button>
       <button id="jump" type="button">Jump</button>
     </div>
 
@@ -65,11 +69,11 @@
     <div id="overlay">
       <div id="panel">
         <h1>Orbit Boy</h1>
-        <p id="message">Collect the energy orbs to power your boots. Then run until they glow, and jump to break free.</p>
-        <p class="keys only-mouse"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> run &nbsp; <kbd>Mouse</kbd> look &nbsp; <kbd>Space</kbd> jump &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>T</kbd> tuning &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>Esc</kbd> free the mouse</p>
-        <p class="keys only-touch">Left thumb runs. Drag on the right to look around. Tap Jump for a hop, hold it for a full jump.</p>
+        <p id="message">Find the six lost parts of your ship. Then fly home.</p>
+        <p class="keys only-mouse"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> run &nbsp; <kbd>Mouse</kbd> look &nbsp; <kbd>Space</kbd> jump, hold for thrusters &nbsp; <kbd>Shift</kbd> boost &nbsp; <kbd>E</kbd> tool &nbsp; <kbd>Tab</kbd> star map &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>T</kbd> tuning &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>Esc</kbd> pause</p>
+        <p class="keys only-touch">Left thumb runs. Drag on the right to look around. The little robot shows you the rest.</p>
         <button id="play" type="button">Play</button>
-        <p class="small">Step 2 of the build: three worlds and a black hole.</p>
+        <button id="start-over" type="button" hidden>Start over</button>
       </div>
     </div>
 
