@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#0d0b2b" />
     <title>Orbit Boy</title>
-    <meta name="claude:search" content="Orbit Boy is a 3D browser game in which a little astronaut boy runs and jumps between eight small round worlds in space: meadow, blossom, desert, forest, autumn, sea, volcano and a city with flying cars. Run to build speed and jump when his boots glow to break out of a world's gravity. Each world has its own foes and hazards. Bright cartoon look, keyboard, mouse and touch controls, and sliders for tuning the physics. A small-planet platformer in the style of Super Mario Galaxy." />
-    <script type="module" crossorigin src="./assets/index-DVgDs-nc.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-enkfALE1.css">
+    <meta name="claude:search" content="Orbit Boy is a 3D browser game in which a little astronaut boy runs and jumps between small round worlds in space: meadow, blossom, desert, forest, autumn, sea, volcano, a city with flying cars, and through a wormhole a world of ice and a world of thunderstorms. Run to build speed and jump when his boots glow to break out of a world's gravity. Each world has its own foes and hazards. Bright cartoon look, keyboard, mouse and touch controls, and sliders for tuning the physics. A small-planet platformer in the style of Super Mario Galaxy." />
+    <script type="module" crossorigin src="./assets/index-CCWMHTIc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-4FobELIL.css">
   </head>
   <body>
     <canvas id="view" aria-label="Orbit Boy game view"></canvas>
@@ -65,12 +65,13 @@
     </aside>
 
     <div id="fade"></div>
+    <div id="warp" aria-hidden="true"><i></i><i></i><b></b></div>
 
     <div id="overlay">
       <div id="panel">
         <h1>Orbit Boy</h1>
         <p id="message">Find the six lost parts of your ship. Then fly home.</p>
-        <p class="keys only-mouse"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> run &nbsp; <kbd>Mouse</kbd> look &nbsp; <kbd>Space</kbd> jump, hold for thrusters &nbsp; <kbd>Shift</kbd> boost &nbsp; <kbd>E</kbd> tool &nbsp; <kbd>Tab</kbd> star map &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>T</kbd> tuning &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>Esc</kbd> pause</p>
+        <p class="keys only-mouse"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> run &nbsp; <kbd>Mouse</kbd> look &nbsp; <kbd>Space</kbd> jump, hold for thrusters &nbsp; <kbd>Shift</kbd> boost &nbsp; <kbd>E</kbd> tool &nbsp; <kbd>Tab</kbd> star map &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>T</kbd> tuning &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>F</kbd> full screen &nbsp; <kbd>Esc</kbd> pause</p>
         <p class="keys only-touch">Left thumb runs. Drag on the right to look around. The little robot shows you the rest.</p>
         <button id="play" type="button">Play</button>
         <button id="start-over" type="button" hidden>Start over</button>
