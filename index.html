@@ -1,15 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="loading">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#0d0b2b" />
     <title>Orbit Boy</title>
-    <meta name="claude:search" content="Orbit Boy is a 3D browser game in which a little astronaut boy runs and jumps between small round worlds in space: meadow, blossom, desert, forest, autumn, sea, volcano, a city with flying cars, and through wormholes worlds of ice, storms, crystal, golden towers and a ring to run on. Run to build speed and jump when his boots glow to break out of a world's gravity. Each world has its own foes and hazards. Bright cartoon look, keyboard, mouse and touch controls, and sliders for tuning the physics. A small-planet platformer in the style of Super Mario Galaxy." />
-    <script type="module" crossorigin src="./assets/index-Clc6N729.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DAG_NG0u.css">
+    <meta name="description" content="Orbit Boy is a 3D browser game: a little astronaut crashes on a dark planet and walks, jumps and flies from one small world to the next, through glowing gardens, an asteroid belt, planets of moving clockwork, a dead neon city and bright worlds of sun and gold. He has a lamp, a battery and a robot friend. The game remembers the place in this browser. Keyboard, mouse and touch controls." />
+    <meta name="claude:search" content="Orbit Boy is a 3D browser game: a little astronaut crashes on a dark planet and walks, jumps and flies from one small world to the next, through glowing gardens, an asteroid belt, planets of moving clockwork, a dead neon city and bright worlds of sun and gold. He has a lamp, a battery and a robot friend. The game remembers the place in this browser. Keyboard, mouse and touch controls." />
+    <style>html.loading,html.loading body{background:#07131b}html.loading body>:not(#overlay),html.loading #panel>:not(h1,#loading){visibility:hidden!important}html:not(.loading) #loading{display:none}#loading:after{content:"";background:linear-gradient(90deg,#ffb06600,#ffb066,#ffb06600);border-radius:1px;width:12em;height:2px;margin-top:14px;animation:1.8s ease-in-out infinite alternate loads;display:block}@keyframes loads{0%{opacity:.4;transform:translate(-12%)scaleX(.25)}to{opacity:1;transform:translate(12%)scaleX(1)}}@media (prefers-reduced-motion:reduce){#loading:after{animation:none}}</style>
+    <script type="module" crossorigin src="./assets/index-A18P9DiT.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/ship-lkgujmZA.js">
+    <link rel="modulepreload" crossorigin href="./assets/rig-B-ohZzYe.js">
+    <link rel="modulepreload" crossorigin href="./assets/farewell-B0zor2lm.js">
+    <link rel="modulepreload" crossorigin href="./assets/moments-DUuLadKF.js">
+    <link rel="modulepreload" crossorigin href="./assets/glimmers-Cnb55I6G.js">
+    <link rel="modulepreload" crossorigin href="./assets/comic-DZApOsqt.js">
+    <link rel="stylesheet" crossorigin href="./assets/comic-CHJZN8iK.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-rZ9TIKls.css">
   </head>
-  <body>
+  <body class="one-light">
     <canvas id="view" aria-label="Orbit Boy game view"></canvas>
 
     <div id="hud" hidden>
@@ -17,6 +26,7 @@
         <button id="sound" type="button" aria-pressed="true" aria-label="Sound on" title="Sound (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/><path class="mute" d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
         <button id="tune" type="button" aria-label="Tune" title="Tune (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg></button>
         <button id="restart" type="button" aria-label="Restart" title="Restart (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 2.5v4.5h-4.5"/></svg></button>
+        <button id="said" type="button" aria-label="What was said" title="What was said (J)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4zM8 9h8M8 12h5"/></svg></button>
         <button id="pause" type="button" aria-label="Pause" title="Pause (Esc or P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3.6"/></svg></button>
       </div>
       <div id="speed" role="meter" aria-label="Running speed" aria-valuemin="0" aria-valuemax="100">
@@ -71,8 +81,9 @@
     <div id="overlay">
       <div id="panel">
         <h1>Orbit Boy</h1>
-        <p id="message">Find the six lost parts of your ship. Then fly home.</p>
-        <p class="keys only-mouse"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> run &nbsp; <kbd>Mouse</kbd> look &nbsp; <kbd>Space</kbd> jump, hold for thrusters &nbsp; <kbd>Shift</kbd> boost &nbsp; <kbd>E</kbd> tool &nbsp; <kbd>Tab</kbd> star map &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>T</kbd> tuning &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>F</kbd> full screen &nbsp; <kbd>Esc</kbd> pause</p>
+        <p id="loading" role="status">Loading</p>
+        <p id="message">Find the nine lost parts of your ship. Then fly home.</p>
+        <p class="keys only-mouse"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> run &nbsp; <kbd>Mouse</kbd> look &nbsp; <kbd>Space</kbd> jump, hold for thrusters &nbsp; <kbd>Shift</kbd> boost &nbsp; <kbd>E</kbd> tool &nbsp; <kbd>Tab</kbd> star map &nbsp; <kbd>J</kbd> what was said &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>T</kbd> tuning &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>F</kbd> full screen &nbsp; <kbd>Esc</kbd> pause</p>
         <p class="keys only-touch">Left thumb runs. Drag on the right to look around. The little robot shows you the rest.</p>
         <button id="play" type="button">Play</button>
         <button id="start-over" type="button" hidden>Start over</button>
