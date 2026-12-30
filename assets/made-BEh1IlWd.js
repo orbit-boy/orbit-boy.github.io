@@ -1,1 +1,0 @@
-import{I as e,t}from"./designs-B6mOcywi.js";import{D as n,P as r,S as i}from"./ship-lkgujmZA.js";function a(a,o){let s=t[a];return s?r(s.build(s.cells[o],i(s),o),s.most[o]):n(e[a],o)}export{a as make};

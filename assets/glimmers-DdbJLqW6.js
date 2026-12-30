@@ -1,4 +1,4 @@
-import{Ch as e,Dm as t,Em as n,Nh as r,Nm as i,_t as a}from"./ship-lkgujmZA.js";var o=class{count;points;at;look;constructor(o,s=`#ffb75e`,c=2.5){this.count=o;let l=new t;this.at=new n(new Float32Array(o*3),3),this.look=new n(new Float32Array(o*2),2),l.setAttribute(`position`,this.at),l.setAttribute(`look`,this.look),this.points=new e(l,new r({transparent:!0,depthWrite:!1,blending:2,uniforms:{uResolution:a.uResolution,uTint:{value:new i(s)},uLeast:{value:c}},vertexShader:`
+import{Am as e,Eh as t,Ih as n,Im as r,_t as i,km as a}from"./ship-4DWgGaCo.js";var o=class{count;points;at;look;constructor(o,s=`#ffb75e`,c=2.5){this.count=o;let l=new e;this.at=new a(new Float32Array(o*3),3),this.look=new a(new Float32Array(o*2),2),l.setAttribute(`position`,this.at),l.setAttribute(`look`,this.look),this.points=new t(l,new n({transparent:!0,depthWrite:!1,blending:2,uniforms:{uResolution:i.uResolution,uTint:{value:new r(s)},uLeast:{value:c}},vertexShader:`
         attribute vec2 look;
         uniform vec2 uResolution;
         uniform float uLeast;
